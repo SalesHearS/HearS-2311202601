@@ -557,10 +557,14 @@ a.ew-orig picture, :is(.card__media, .split__media, .hero__art, .gallery figure,
 
 
 /* v8: D1 — keep anchored/scrolled content clear of the sticky header
-   (utility bar + header row ≈ 116px; mobile header row 64px) */
-html { scroll-padding-top: 132px; }
-section[id], article[id], h2[id], h3[id], [id="mes"], [id="quote"] { scroll-margin-top: 132px; }
-@media (max-width: 760px) { html { scroll-padding-top: 84px; } section[id], article[id], h2[id], h3[id], [id="mes"], [id="quote"] { scroll-margin-top: 84px; } }
+   (utility bar + header row ≈ 116px; mobile header row 64px)
+   NOTE: no scroll-padding-top on html. It made the browser scroll the page
+   on every keystroke in the header search input, because the input sits
+   inside the padding zone (header top). The anchor offset lives on the
+   scroll targets instead (main for the skip link, li for card/project
+   anchors such as #carbide and #p-...). */
+main[id], section[id], article[id], h2[id], h3[id], li[id], [id="mes"], [id="quote"] { scroll-margin-top: 132px; }
+@media (max-width: 760px) { main[id], section[id], article[id], h2[id], h3[id], li[id], [id="mes"], [id="quote"] { scroll-margin-top: 84px; } }
 
 /* v8: D2 — Solutions mega menu; each column scrolls on its own.
    v9.1: Agriculture moved into column 1, under HearS solutions — 2-column grid */
